@@ -6,15 +6,9 @@ import "./scss/app.scss";
 import MainLayout from "./layouts/MainLayout";
 import { Spinner } from "./components";
 
-const Cart = React.lazy(
-  () => import(/* webpackChunkName: "Cart" */ "./pages/Cart")
-);
-const FullPizza = React.lazy(
-  () => import(/* webpackChunkName: "FullPizza" */ "./pages/FullPizza")
-);
-const NotFound = React.lazy(
-  () => import(/* webpackChunkName: "NotFound" */ "./pages/NotFound")
-);
+const Cart = React.lazy(() => import('./pages/Cart'));
+const FullPizza = React.lazy(() => import('./pages/FullPizza'));
+const NotFound = React.lazy(() => import('./pages/NotFound'));
 
 function App() {
   return (

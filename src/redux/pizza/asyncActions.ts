@@ -3,13 +3,14 @@ import axios from "axios";
 import { Pizza, SearchPizzaParams } from "./types";
 import pickBy from "lodash/pickBy";
 import identity from "lodash/identity";
+import { PIZZA_API_URL } from "../../config/api";
 
 export const fetchPizzas = createAsyncThunk<Pizza[], SearchPizzaParams>(
   "pizza/fetchPizzasStatus",
   async (params) => {
     const { sortBy, order, category, search, currentPage } = params;
     const { data } = await axios.get<Pizza[]>(
-      `https://626d16545267c14d5677d9c2.mockapi.io/items`,
+      PIZZA_API_URL,
       {
         params: pickBy(
           {

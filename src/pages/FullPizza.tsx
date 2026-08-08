@@ -4,6 +4,7 @@ import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
 import { Spinner } from "../components";
 import { FullPizzaType } from "../redux/pizza/types";
+import { PIZZA_API_URL } from "../config/api";
 
 const FullPizza: React.FC = () => {
   const [pizza, setPizza] = React.useState<FullPizzaType>();
@@ -14,10 +15,10 @@ const FullPizza: React.FC = () => {
     async function fetchPizza() {
       try {
         const { data } = await axios.get(
-          "https://626d16545267c14d5677d9c2.mockapi.io/items/" + id
+          `${PIZZA_API_URL}/${id}`
         );
         setPizza(data);
-      } catch (error) {
+      } catch {
         alert("Ошибка при получении пиццы!");
         navigate("/");
       }
