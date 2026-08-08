@@ -3,6 +3,7 @@ export type Pizza = {
   title: string;
   price: number;
   imageUrl: string;
+  category: number;
   sizes: number[];
   types: number[];
   rating: number;
