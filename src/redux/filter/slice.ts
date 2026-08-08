@@ -28,13 +28,13 @@ const filterSlice = createSlice({
       state.currentPage = action.payload;
     },
     setFilters(state, action: PayloadAction<FilterSliceState>) {
-      state.currentPage = action.payload.hasOwnProperty("currentPage")
+      state.currentPage = "currentPage" in action.payload
         ? Number(action.payload.currentPage)
         : 1;
-      state.categoryId = action.payload.hasOwnProperty("categoryId")
+      state.categoryId = "categoryId" in action.payload
         ? Number(action.payload.categoryId)
         : 0;
-      state.sort = action.payload.hasOwnProperty("sort")
+      state.sort = "sort" in action.payload
         ? action.payload.sort
         : {
             name: "популярности",

@@ -23,7 +23,7 @@ import qs from "qs";
 const Home: React.FC = () => {
   const dispatch = useAppDispatch();
   const isMounted = React.useRef(false);
-  let [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const { items, status } = useSelector(selectPizzaData);
   const { categoryId, sort, currentPage, searchValue } =
@@ -67,8 +67,6 @@ const Home: React.FC = () => {
       obj.sort =
         sortList.find((objSort) => objSort.sortProperty === obj.sortProperty) ||
         sortList[0];
-      console.log(obj);
-
       dispatch(setFilters(obj));
     }
     isMounted.current = true;
