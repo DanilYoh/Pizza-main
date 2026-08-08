@@ -4,14 +4,18 @@ import { Pizza, SearchPizzaParams } from "./types";
 import pickBy from "lodash/pickBy";
 import identity from "lodash/identity";
 import { PIZZA_API_URL } from "../../config/api";
+import { queryDemoPizzas } from "../../data/pizzas";
 
 export const fetchPizzas = createAsyncThunk<Pizza[], SearchPizzaParams>(
   "pizza/fetchPizzasStatus",
   async (params) => {
+    if (!PIZZA_API_URL) {
+      return queryDemoPizzas(params);
+    }
+
     const { sortBy, order, category, search, currentPage } = params;
-    const { data } = await axios.get<Pizza[]>(
-      PIZZA_API_URL,
-      {
+    try {
+      const { data } = await axios.get<Pizza[]>(PIZZA_API_URL, {
         params: pickBy(
           {
             page: currentPage,
@@ -23,9 +27,11 @@ export const fetchPizzas = createAsyncThunk<Pizza[], SearchPizzaParams>(
           },
           identity
         ),
-      }
-    );
+      });
 
-    return data;
+      return data;
+    } catch {
+      return queryDemoPizzas(params);
+    }
   }
 );
